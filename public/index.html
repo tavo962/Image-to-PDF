@@ -1,89 +1,844 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome to Firebase Hosting</title>
-
-    <!-- update the version number as needed -->
-    <script defer src="/__/firebase/12.13.0/firebase-app-compat.js"></script>
-    <!-- include only the Firebase features as you need -->
-    <script defer src="/__/firebase/12.13.0/firebase-auth-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-database-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-firestore-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-functions-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-messaging-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-storage-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-analytics-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-remote-config-compat.js"></script>
-    <script defer src="/__/firebase/12.13.0/firebase-performance-compat.js"></script>
-    <!-- 
-      initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
-
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
-      }
-    </style>
-  </head>
-  <body>
-    <div id="message">
-      <h2>Welcome</h2>
-      <h1>Firebase Hosting Setup Complete</h1>
-      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
-      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
-    </div>
-    <p id="load">Firebase SDK Loading&hellip;</p>
-
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const loadEl = document.querySelector('#load');
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-        // // The Firebase SDK is initialized and available here!
-        //
-        // firebase.auth().onAuthStateChanged(user => { });
-        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
-        // firebase.firestore().doc('/foo/bar').get().then(() => { });
-        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
-        // firebase.messaging().requestPermission().then(() => { });
-        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
-        // firebase.analytics(); // call to activate
-        // firebase.analytics().logEvent('tutorial_completed');
-        // firebase.performance(); // call to activate
-        //
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-
-        try {
-          let app = firebase.app();
-          let features = [
-            'auth', 
-            'database', 
-            'firestore',
-            'functions',
-            'messaging', 
-            'storage', 
-            'analytics', 
-            'remoteConfig',
-            'performance',
-          ].filter(feature => typeof app[feature] === 'function');
-          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
+<html lang="es" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imagen a PDF - Convertidor Carta Online</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Convierte imágenes PNG, JPG y JPEG a PDF tamaño carta al vuelo de manera 100% segura y privada en tu navegador. Sin registrarte ni subir archivos a servidores.">
+  <meta name="keywords" content="imagen a pdf, png a pdf, jpg a pdf, convertidor pdf carta, pdf al vuelo, conversor pdf gratis, drag and drop pdf">
+  <meta name="author" content="Imagen a PDF">
+  
+  <!-- Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#faf5ff',
+              100: '#f3e8ff',
+              200: '#e9d5ff',
+              300: '#d8b4fe',
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#9333ea',
+              700: '#7e22ce',
+              800: '#6b21a8',
+              900: '#581c87',
+              950: '#3b0764',
+            }
+          }
         }
+      }
+    }
+  </script>
+  
+  <!-- Custom Glassmorphic Styles -->
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b0764;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #581c87;
+    }
+    
+    /* Neon Glow & Animations */
+    .neon-glow {
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+    }
+    .neon-glow-btn:hover {
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
+    }
+    
+    /* Blueprint grid background */
+    .grid-bg {
+      background-color: #030712;
+      background-image: 
+        linear-gradient(to right, rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Page Simulator glow */
+    .paper-shadow {
+      box-shadow: 
+        0 10px 30px -10px rgba(0, 0, 0, 0.5),
+        0 1px 1px 0 rgba(255, 255, 255, 0.05) inset,
+        0 0 40px rgba(139, 92, 246, 0.1);
+    }
+
+    /* Custom animations */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .pulse-ring {
+      animation: pulse-ring 2s infinite ease-in-out;
+    }
+  </style>
+
+  <!-- jsPDF & Lucide Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased flex flex-col justify-between grid-bg relative overflow-x-hidden">
+  
+  <!-- Glowing ambient lights -->
+  <div class="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-purple-900/20 rounded-full blur-[150px] pointer-events-none"></div>
+  <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-indigo-900/20 rounded-full blur-[150px] pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="border-b border-slate-900 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-brand-500/20">
+          <i data-lucide="file-image" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-slate-50 via-purple-100 to-brand-300 bg-clip-text text-transparent">Imagen a PDF</h1>
+          <p class="text-[10px] text-purple-400 font-medium tracking-widest uppercase">Formato Carta</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs text-slate-300 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-medium">100% Local & Seguro</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-grow flex flex-col justify-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column: Controls & Upload -->
+      <section class="lg:col-span-5 flex flex-col gap-6 w-full">
+        
+        <!-- Welcome Card & Subtitle -->
+        <div class="text-left">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-brand-950/50 border border-brand-900/50 text-xs font-semibold text-brand-300 mb-3">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-brand-400"></i> Al vuelo • Sin servidores
+          </span>
+          <h2 class="text-3xl font-extrabold text-slate-100 sm:text-4xl tracking-tight leading-tight">
+            Convierte fotos a <span class="bg-gradient-to-r from-brand-400 to-fuchsia-400 bg-clip-text text-transparent">PDF de alta calidad</span>
+          </h2>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Arrastra tu imagen, personaliza la orientación y los márgenes, y descárgala en formato carta en un segundo.
+          </p>
+        </div>
+
+        <!-- Card 1: Upload Area -->
+        <div class="bg-slate-900/40 border border-slate-800/80 backdrop-blur-xl rounded-2xl p-6 shadow-xl relative group">
+          <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-brand-500 rounded-sm"></span> 1. Carga tu imagen
+          </h3>
+
+          <!-- Drag and Drop Zone -->
+          <div id="dropZone" class="border-2 border-dashed border-slate-800 hover:border-brand-500/80 rounded-xl p-8 flex flex-col items-center justify-center gap-4 cursor-pointer transition-all duration-300 bg-slate-950/30 relative overflow-hidden group/zone">
+            <input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg, image/webp, image/bmp" class="absolute inset-0 opacity-0 cursor-pointer z-10">
+            
+            <!-- Default Empty State inside Drag Drop -->
+            <div id="uploadPlaceholder" class="flex flex-col items-center text-center transition-all duration-300">
+              <div class="w-16 h-16 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center mb-4 group-hover/zone:border-brand-500/30 group-hover/zone:bg-brand-950/20 transition-all duration-300 shadow-inner">
+                <i data-lucide="upload-cloud" class="w-8 h-8 text-slate-400 group-hover/zone:text-brand-400 transition-all duration-300"></i>
+              </div>
+              <span class="text-sm font-semibold text-slate-200">Arrastra tu imagen aquí</span>
+              <span class="text-xs text-slate-400 mt-1">o haz clic para explorar en tu equipo</span>
+              <div class="mt-4 flex gap-2 flex-wrap justify-center">
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400 uppercase">PNG</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400 uppercase">JPG</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400 uppercase">JPEG</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400 uppercase">WEBP</span>
+                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400 uppercase">BMP</span>
+              </div>
+            </div>
+
+            <!-- Active Loaded State inside Drag Drop -->
+            <div id="uploadSuccessState" class="hidden flex-col items-center text-center w-full transition-all duration-300">
+              <div class="relative w-20 h-20 rounded-xl bg-slate-900 border border-slate-800 overflow-hidden shadow-md mb-3">
+                <img id="thumbnailImg" src="" alt="Miniatura" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-slate-950/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-200">
+                  <i data-lucide="eye" class="w-6 h-6 text-white"></i>
+                </div>
+              </div>
+              <span id="loadedFileName" class="text-sm font-semibold text-slate-200 max-w-[240px] truncate">nombre_de_archivo.png</span>
+              <span id="loadedFileSize" class="text-xs text-slate-400 mt-0.5">1.2 MB</span>
+              
+              <button type="button" id="btnReplaceImg" class="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors z-20">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Cambiar Imagen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Settings Controls -->
+        <div class="bg-slate-900/40 border border-slate-800/80 backdrop-blur-xl rounded-2xl p-6 shadow-xl flex flex-col gap-6">
+          <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-brand-500 rounded-sm"></span> 2. Ajustes del PDF
+          </h3>
+
+          <!-- Option 1: Orientation -->
+          <div class="flex flex-col gap-2.5">
+            <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+              Orientación de página
+              <span id="orientationBadge" class="text-[10px] text-brand-400 font-bold bg-brand-950/60 border border-brand-900 px-1.5 py-0.5 rounded uppercase">Auto</span>
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-setting="orientation" data-value="auto" class="active-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Automática</span>
+              </button>
+              <button type="button" data-setting="orientation" data-value="portrait" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                <span>Vertical</span>
+              </button>
+              <button type="button" data-setting="orientation" data-value="landscape" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+                <i data-lucide="tablet-landscape" class="w-4 h-4"></i>
+                <span>Horizontal</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Option 2: Margins -->
+          <div class="flex flex-col gap-2.5">
+            <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Márgenes del documento</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-setting="margin" data-value="none" class="active-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                <span>Ninguno (0")</span>
+              </button>
+              <button type="button" data-setting="margin" data-value="small" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+                <i data-lucide="shrink" class="w-4 h-4"></i>
+                <span>Chico (0.5")</span>
+              </button>
+              <button type="button" data-setting="margin" data-value="large" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+                <i data-lucide="minimize-2" class="w-4 h-4"></i>
+                <span>Grande (1.0")</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Option 3: Fit -->
+          <div class="flex flex-col gap-2.5">
+            <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Ajuste de Imagen</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-setting="fit" data-value="contain" class="active-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+                <i data-lucide="box" class="w-4 h-4"></i>
+                <span>Ajustar (Proporción)</span>
+              </button>
+              <button type="button" data-setting="fit" data-value="stretch" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+                <i data-lucide="move" class="w-4 h-4"></i>
+                <span>Estirar / Rellenar</span>
+              </button>
+              <button type="button" data-setting="fit" data-value="original" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+                <i data-lucide="expand" class="w-4 h-4"></i>
+                <span>Original (Límite)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="button" id="btnClear" class="sm:w-1/3 flex items-center justify-center gap-2 px-5 py-4 rounded-xl border border-slate-800 bg-slate-900/30 hover:bg-slate-900 hover:text-rose-400 transition-all duration-200 text-sm font-semibold text-slate-400 cursor-pointer">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> Limpiar
+          </button>
+          
+          <button type="button" id="btnConvert" disabled class="sm:w-2/3 flex items-center justify-center gap-2 px-5 py-4 rounded-xl text-sm font-bold text-slate-400 bg-slate-900 border border-slate-800 cursor-not-allowed transition-all duration-300 relative overflow-hidden group">
+            <span id="btnIconContainer" class="flex items-center justify-center">
+              <i data-lucide="file-down" class="w-5 h-5"></i>
+            </span>
+            <span id="btnTextLabel">Descargar PDF</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Live Mockup / Visualizer -->
+      <section class="lg:col-span-7 flex flex-col gap-4 w-full h-full">
+        <div class="flex items-center justify-between px-2">
+          <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-brand-500 rounded-sm"></span> Simulador de Impresión
+          </h3>
+          <span class="text-xs text-slate-400 bg-slate-900 border border-slate-800/80 px-2.5 py-1 rounded-md flex items-center gap-1">
+            <i data-lucide="scale" class="w-3.5 h-3.5 text-purple-400"></i> Escala Carta 8.5" x 11"
+          </span>
+        </div>
+
+        <!-- Sheet Workspace Grid -->
+        <div class="flex-grow flex items-center justify-center bg-slate-950/40 border border-slate-900 rounded-3xl p-6 sm:p-12 min-h-[460px] md:min-h-[580px] shadow-inner relative overflow-hidden">
+          
+          <!-- Subtle layout guidelines decoration -->
+          <div class="absolute inset-0 opacity-15 pointer-events-none select-none flex flex-col justify-between p-4 border border-slate-900 rounded-3xl">
+            <div class="flex justify-between text-[9px] font-mono text-slate-600">
+              <span>0,0 (PT)</span>
+              <span>612,0</span>
+            </div>
+            <div class="flex justify-between text-[9px] font-mono text-slate-600">
+              <span>0,792</span>
+              <span>612,792</span>
+            </div>
+          </div>
+
+          <!-- Paper Simulator Sheet -->
+          <div id="previewPaper" class="paper-shadow bg-white transition-all duration-500 relative select-none rounded-sm aspect-[8.5/11] w-full max-w-[340px] md:max-w-[380px] flex items-center justify-center">
+            
+            <!-- Margins guideline container -->
+            <div id="marginGuide" class="absolute border border-dashed border-brand-300/35 pointer-events-none transition-all duration-300 flex items-center justify-center">
+              
+              <!-- Printable Area Background (light tint on hover/active setting) -->
+              <div class="w-full h-full bg-purple-500/[0.01] rounded-sm relative flex items-center justify-center overflow-hidden">
+                
+                <!-- Actual Image Rendered -->
+                <img id="previewImg" class="hidden shadow-sm max-w-full max-h-full transition-all duration-200" src="" alt="Vista previa del documento">
+                
+              </div>
+            </div>
+
+            <!-- Page Watermark/Metadata (Subtle guidelines typical of professional templates) -->
+            <div class="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[8px] text-slate-300/60 font-mono tracking-tight pointer-events-none select-none">
+              <span id="pageSpecsText">8.5" x 11.0" Carta (Portrait)</span>
+              <span>Al Vuelo PDF</span>
+            </div>
+
+            <!-- Page Grid Helper (Subtle overlay dots) -->
+            <div class="absolute inset-0 bg-[radial-gradient(#e9d5ff_1px,transparent_1px)] [background-size:12px_12px] opacity-[0.15] pointer-events-none rounded-sm"></div>
+
+            <!-- Empty State inside Paper Sheet -->
+            <div id="previewEmptyState" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10 transition-all duration-300">
+              <div class="w-14 h-14 rounded-full bg-purple-50 border border-purple-100 flex items-center justify-center mb-3.5 shadow-sm text-purple-600">
+                <i data-lucide="image" class="w-7 h-7"></i>
+              </div>
+              <h4 class="text-sm font-bold text-slate-800">Vista previa del PDF</h4>
+              <p class="text-xs text-slate-500 mt-1 max-w-[220px] leading-relaxed">
+                Aquí verás exactamente cómo quedará encuadrada tu imagen en la página de tamaño carta.
+              </p>
+              
+              <div class="mt-5 text-[10px] font-medium text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full border border-purple-100 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-500 animate-ping"></span>
+                Esperando archivo...
+              </div>
+            </div>
+
+            <!-- Success Generation Overlay Screen -->
+            <div id="successOverlay" class="absolute inset-0 bg-slate-950/95 backdrop-blur-sm z-30 flex flex-col items-center justify-center text-center p-6 rounded-sm opacity-0 pointer-events-none transition-all duration-300">
+              <div class="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4 shadow-lg shadow-emerald-500/5">
+                <i data-lucide="check-circle" class="w-9 h-9"></i>
+              </div>
+              <h4 class="text-lg font-bold text-white tracking-tight">¡PDF Generado con Éxito!</h4>
+              <p class="text-xs text-slate-400 mt-1 max-w-[240px] leading-relaxed">
+                El archivo se ha descargado de manera 100% segura y directa en tu navegador.
+              </p>
+              
+              <button type="button" id="btnDownloadAgain" class="mt-5 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white shadow-md shadow-emerald-600/20 transition-all duration-200">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Volver a Descargar
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Error Alerts Overlay -->
+  <div id="errorToast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 max-w-sm w-full bg-rose-950/90 border border-rose-800 backdrop-blur-md rounded-xl p-4 shadow-xl flex items-start gap-3 text-rose-200">
+    <div class="w-6 h-6 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-400 flex-shrink-0 mt-0.5">
+      <i data-lucide="alert-circle" class="w-4 h-4"></i>
+    </div>
+    <div class="flex-grow">
+      <h5 class="text-sm font-semibold text-white">Error en el archivo</h5>
+      <p id="errorToastMsg" class="text-xs text-rose-300 mt-0.5 leading-relaxed">Solo se permiten imágenes .png, .jpg o .jpeg.</p>
+    </div>
+    <button type="button" id="btnDismissToast" class="text-rose-400 hover:text-white transition-colors">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-900 bg-slate-950 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>&copy; 2026 Imagen a PDF. Todos los derechos reservados. Sin cookies ni rastreo comercial.</p>
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Cifrado Local</span>
+        <span class="flex items-center gap-1"><i data-lucide="cpu" class="w-3.5 h-3.5"></i> Procesado al vuelo (Client-side)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Web Application Scripts & Business Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initial configuration setup
+      lucide.createIcons();
+
+      // DOM Elements Selection
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+      const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+      const uploadSuccessState = document.getElementById('uploadSuccessState');
+      const thumbnailImg = document.getElementById('thumbnailImg');
+      const loadedFileName = document.getElementById('loadedFileName');
+      const loadedFileSize = document.getElementById('loadedFileSize');
+      const btnReplaceImg = document.getElementById('btnReplaceImg');
+      
+      const previewPaper = document.getElementById('previewPaper');
+      const marginGuide = document.getElementById('marginGuide');
+      const previewImg = document.getElementById('previewImg');
+      const previewEmptyState = document.getElementById('previewEmptyState');
+      const pageSpecsText = document.getElementById('pageSpecsText');
+      const successOverlay = document.getElementById('successOverlay');
+      const btnDownloadAgain = document.getElementById('btnDownloadAgain');
+      
+      const btnClear = document.getElementById('btnClear');
+      const btnConvert = document.getElementById('btnConvert');
+      const btnIconContainer = document.getElementById('btnIconContainer');
+      const btnTextLabel = document.getElementById('btnTextLabel');
+      const orientationBadge = document.getElementById('orientationBadge');
+
+      const errorToast = document.getElementById('errorToast');
+      const errorToastMsg = document.getElementById('errorToastMsg');
+      const btnDismissToast = document.getElementById('btnDismissToast');
+
+      // State Variables
+      let loadedFile = null;
+      let loadedImageObj = null;
+      let activeSettings = {
+        orientation: 'auto', // auto, portrait, landscape
+        margin: 'none',      // none, small, large
+        fit: 'contain'       // contain, stretch, original
+      };
+
+      // 2. Button Styling Toggle Utility
+      function updateButtonStateVisuals() {
+        document.querySelectorAll('button[data-setting]').forEach(btn => {
+          const setting = btn.getAttribute('data-setting');
+          const val = btn.getAttribute('data-value');
+          
+          if (activeSettings[setting] === val) {
+            // Apply Active styles
+            btn.className = "flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-semibold transition-all duration-200 bg-brand-950/40 border-brand-500/80 text-brand-300 shadow-[0_0_15px_rgba(168,85,247,0.15)] ring-1 ring-brand-500/30";
+          } else {
+            // Apply Inactive styles
+            btn.className = "flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200 border-slate-800 bg-slate-950/20 text-slate-400 hover:text-slate-200 hover:border-slate-700/80";
+          }
+        });
+
+        // Set dynamic orientation badge label
+        orientationBadge.textContent = activeSettings.orientation === 'auto' ? 'Auto' : activeSettings.orientation;
+      }
+
+      // Initialize Button Styles
+      updateButtonStateVisuals();
+
+      // Attach Click Event listeners to Settings Buttons
+      document.querySelectorAll('button[data-setting]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const setting = btn.getAttribute('data-setting');
+          const val = btn.getAttribute('data-value');
+          activeSettings[setting] = val;
+          
+          updateButtonStateVisuals();
+          refreshPaperSimulation();
+        });
       });
-    </script>
-  </body>
+
+      // 3. File upload/drag-drop helpers
+      function showToast(msg) {
+        errorToastMsg.textContent = msg;
+        errorToast.classList.remove('translate-y-20', 'opacity-0');
+        errorToast.classList.add('translate-y-0', 'opacity-100');
+        
+        // Auto hide after 4.5 seconds
+        setTimeout(() => {
+          hideToast();
+        }, 4500);
+      }
+
+      function hideToast() {
+        errorToast.classList.remove('translate-y-0', 'opacity-100');
+        errorToast.classList.add('translate-y-20', 'opacity-0');
+      }
+
+      btnDismissToast.addEventListener('click', hideToast);
+
+      function handleFiles(files) {
+        if (!files || files.length === 0) return;
+        
+        const file = files[0];
+        const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/bmp', 'image/x-ms-bmp'];
+        
+        if (!validTypes.includes(file.type)) {
+          showToast('Solo se permiten imágenes en formato PNG, JPG, JPEG, WEBP o BMP.');
+          return;
+        }
+
+        // Maximum size: 15MB
+        if (file.size > 15 * 1024 * 1024) {
+          showToast('La imagen es demasiado grande. El tamaño máximo es 15MB.');
+          return;
+        }
+
+        loadedFile = file;
+
+        // Hide success overlay screen if transitioning to new image
+        successOverlay.classList.remove('opacity-100');
+        successOverlay.classList.add('opacity-0', 'pointer-events-none');
+
+        // Create local reader for quick visual feedback
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          // Pre-load the image object for calculations
+          const img = new Image();
+          img.onload = () => {
+            loadedImageObj = img;
+            
+            // Set UI Miniatures
+            thumbnailImg.src = e.target.result;
+            previewImg.src = e.target.result;
+            
+            // Show Success Layout in Drag Area
+            uploadPlaceholder.classList.add('hidden');
+            uploadSuccessState.classList.remove('hidden');
+            
+            // Fill File Info details
+            loadedFileName.textContent = file.name;
+            loadedFileSize.textContent = formatBytes(file.size);
+            
+            // Enable Actions
+            btnConvert.disabled = false;
+            btnConvert.className = "sm:w-2/3 flex items-center justify-center gap-2 px-5 py-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-fuchsia-600 hover:from-brand-500 hover:to-fuchsia-500 shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 neon-glow-btn cursor-pointer";
+            
+            // Refresh simulated sheet
+            refreshPaperSimulation();
+          };
+          img.onerror = () => {
+            showToast('Error al procesar la imagen. El archivo puede estar corrupto.');
+            clearSelection();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Drag over states
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add('border-brand-500', 'bg-brand-950/20', 'scale-[1.01]', 'shadow-[0_0_25px_rgba(168,85,247,0.15)]');
+        }, false);
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove('border-brand-500', 'bg-brand-950/20', 'scale-[1.01]', 'shadow-[0_0_25px_rgba(168,85,247,0.15)]');
+        }, false);
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        handleFiles(files);
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+      });
+
+      btnReplaceImg.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+
+      // Clear layout selection
+      function clearSelection() {
+        loadedFile = null;
+        loadedImageObj = null;
+        fileInput.value = '';
+        
+        // Hide image preview
+        previewImg.src = '';
+        previewImg.classList.add('hidden');
+        previewEmptyState.classList.remove('hidden');
+        
+        // Reset Drag Drop Pane UI
+        uploadPlaceholder.classList.remove('hidden');
+        uploadSuccessState.classList.add('hidden');
+        
+        // Disable convert action button
+        btnConvert.disabled = true;
+        btnConvert.className = "sm:w-2/3 flex items-center justify-center gap-2 px-5 py-4 rounded-xl text-sm font-bold text-slate-400 bg-slate-900 border border-slate-800 cursor-not-allowed transition-all duration-300 relative overflow-hidden group";
+        
+        // Hide success overlay screen
+        successOverlay.classList.remove('opacity-100');
+        successOverlay.classList.add('opacity-0', 'pointer-events-none');
+
+        refreshPaperSimulation();
+      }
+
+      btnClear.addEventListener('click', clearSelection);
+
+      // Byte Formatting helper
+      function formatBytes(bytes, decimals = 1) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const dm = decimals < 0 ? 0 : decimals;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+      }
+
+      // 4. Simulator Page (Mockup Letter Sheet) update engine
+      function refreshPaperSimulation() {
+        if (!loadedImageObj) {
+          // If no image is active, we just apply standard margin representation
+          previewImg.classList.add('hidden');
+          previewEmptyState.classList.remove('hidden');
+          
+          // Assume Portrait sheet layout by default when empty
+          previewPaper.className = "paper-shadow bg-white transition-all duration-500 relative select-none rounded-sm aspect-[8.5/11] w-full max-w-[340px] md:max-w-[380px] flex items-center justify-center";
+          pageSpecsText.textContent = '8.5" x 11.0" Carta (Vertical)';
+          
+          applyMarginVisuals('portrait');
+          return;
+        }
+
+        // Image has been loaded successfully!
+        previewEmptyState.classList.add('hidden');
+        previewImg.classList.remove('hidden');
+
+        // Determine final active orientation
+        let finalOrientation = 'portrait'; // portrait or landscape
+        if (activeSettings.orientation === 'auto') {
+          if (loadedImageObj.width > loadedImageObj.height) {
+            finalOrientation = 'landscape';
+          } else {
+            finalOrientation = 'portrait';
+          }
+        } else {
+          finalOrientation = activeSettings.orientation;
+        }
+
+        // Shift preview sheet aspect ratio and responsive scaling
+        if (finalOrientation === 'portrait') {
+          previewPaper.className = "paper-shadow bg-white transition-all duration-500 relative select-none rounded-sm aspect-[8.5/11] w-full max-w-[340px] md:max-w-[380px] flex items-center justify-center";
+          pageSpecsText.textContent = '8.5" x 11.0" Carta (Vertical)';
+        } else {
+          previewPaper.className = "paper-shadow bg-white transition-all duration-500 relative select-none rounded-sm aspect-[11/8.5] w-full max-w-[420px] md:max-w-[480px] flex items-center justify-center";
+          pageSpecsText.textContent = '11.0" x 8.5" Carta (Horizontal)';
+        }
+
+        // Calculate and apply Margin Visual Guidelines in Percentages
+        applyMarginVisuals(finalOrientation);
+
+        // Apply visual Image Adjustment Fit classes
+        applyImageFittingVisuals();
+      }
+
+      function applyMarginVisuals(orientation) {
+        // Point constraints: Width & Height depending on Orientation
+        const wPage = orientation === 'portrait' ? 612 : 792;
+        const hPage = orientation === 'portrait' ? 792 : 612;
+
+        let marginPt = 0;
+        if (activeSettings.margin === 'small') {
+          marginPt = 36; // 0.5 in * 72 pt/in
+        } else if (activeSettings.margin === 'large') {
+          marginPt = 72; // 1.0 in * 72 pt/in
+        }
+
+        // Transform points value to precise percentages for CSS positioning
+        const pctX = (marginPt / wPage) * 100;
+        const pctY = (marginPt / hPage) * 100;
+
+        // Apply bounds to the Guideline box
+        marginGuide.style.left = `${pctX}%`;
+        marginGuide.style.right = `${pctX}%`;
+        marginGuide.style.top = `${pctY}%`;
+        marginGuide.style.bottom = `${pctY}%`;
+      }
+
+      function applyImageFittingVisuals() {
+        // Clear styles first
+        previewImg.style.width = '';
+        previewImg.style.height = '';
+        previewImg.style.maxWidth = '';
+        previewImg.style.maxHeight = '';
+        previewImg.style.objectFit = '';
+
+        if (activeSettings.fit === 'contain') {
+          // Keep aspect ratio (Contain)
+          previewImg.style.width = '100%';
+          previewImg.style.height = '100%';
+          previewImg.style.objectFit = 'contain';
+        } else if (activeSettings.fit === 'stretch') {
+          // Stretch image fully to margin box boundaries
+          previewImg.style.width = '100%';
+          previewImg.style.height = '100%';
+          previewImg.style.objectFit = 'fill';
+        } else if (activeSettings.fit === 'original') {
+          // Display centered image up to original proportion
+          previewImg.style.width = 'auto';
+          previewImg.style.height = 'auto';
+          previewImg.style.maxWidth = '100%';
+          previewImg.style.maxHeight = '100%';
+          previewImg.style.objectFit = 'contain';
+        }
+      }
+
+      // 5. jsPDF Engine Compiler & Trigger
+      function generatePDF() {
+        if (!loadedImageObj || !loadedFile) return;
+
+        // Visual loading trigger inside download button
+        btnConvert.disabled = true;
+        btnTextLabel.textContent = "Generando PDF Carta...";
+        btnIconContainer.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>';
+        lucide.createIcons();
+
+        // Adding artificial delay of 800ms for premium fluid feedback
+        setTimeout(() => {
+          try {
+            const { jsPDF } = window.jspdf;
+
+            const originalW = loadedImageObj.width;
+            const originalH = loadedImageObj.height;
+
+            // Margin configuration logic (pt)
+            let margin = 0;
+            if (activeSettings.margin === 'small') {
+              margin = 36;
+            } else if (activeSettings.margin === 'large') {
+              margin = 72;
+            }
+
+            // Orientation setting
+            let pdfOrientation = 'p'; // portrait
+            if (activeSettings.orientation === 'auto') {
+              pdfOrientation = originalW > originalH ? 'l' : 'p';
+            } else {
+              pdfOrientation = activeSettings.orientation === 'landscape' ? 'l' : 'p';
+            }
+
+            const wPage = pdfOrientation === 'p' ? 612 : 792;
+            const hPage = pdfOrientation === 'p' ? 792 : 612;
+
+            // Printable boundaries
+            const wAvailable = wPage - (2 * margin);
+            const hAvailable = hPage - (2 * margin);
+
+            let wImg = wAvailable;
+            let hImg = hAvailable;
+            let x = margin;
+            let y = margin;
+
+            // Calculations based on chosen Fit mode
+            if (activeSettings.fit === 'contain') {
+              const imgRatio = originalW / originalH;
+              const availRatio = wAvailable / hAvailable;
+              
+              if (imgRatio > availRatio) {
+                wImg = wAvailable;
+                hImg = wAvailable / imgRatio;
+              } else {
+                hImg = hAvailable;
+                wImg = hAvailable * imgRatio;
+              }
+              // Center coordinates
+              x = margin + (wAvailable - wImg) / 2;
+              y = margin + (hAvailable - hImg) / 2;
+
+            } else if (activeSettings.fit === 'stretch') {
+              wImg = wAvailable;
+              hImg = hAvailable;
+              x = margin;
+              y = margin;
+
+            } else if (activeSettings.fit === 'original') {
+              // Standard original size scale calculation
+              const scale = Math.min(1.0, wAvailable / originalW, hAvailable / originalH);
+              wImg = originalW * scale;
+              hImg = originalH * scale;
+              // Center coordinates
+              x = margin + (wAvailable - wImg) / 2;
+              y = margin + (hAvailable - hImg) / 2;
+            }
+
+            // Standard jsPDF instance
+            const doc = new jsPDF({
+              orientation: pdfOrientation,
+              unit: 'pt',
+              format: 'letter'
+            });
+
+            // Fast local conversion format detect
+            let format = 'JPEG';
+            if (loadedFile.type.includes('png')) {
+              format = 'PNG';
+            } else if (loadedFile.type.includes('webp')) {
+              format = 'WEBP';
+            } else if (loadedFile.type.includes('bmp')) {
+              format = 'BMP';
+            }
+
+            // Add standard image compression
+            doc.addImage(loadedImageObj, format, x, y, wImg, hImg, undefined, 'FAST');
+
+            // Save PDF
+            const cleanName = loadedFile.name.substring(0, loadedFile.name.lastIndexOf('.')) || loadedFile.name;
+            doc.save(`${cleanName}_Imagen_a_PDF.pdf`);
+
+            // Restore button trigger state
+            btnConvert.disabled = false;
+            btnTextLabel.textContent = "Descargar PDF";
+            btnIconContainer.innerHTML = '<i data-lucide="file-down" class="w-5 h-5"></i>';
+            lucide.createIcons();
+
+            // Display floating success overlay
+            successOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            successOverlay.classList.add('opacity-100');
+
+          } catch (error) {
+            console.error(error);
+            showToast('Ocurrió un error al generar el PDF. Inténtalo de nuevo.');
+            
+            // Restore button state
+            btnConvert.disabled = false;
+            btnTextLabel.textContent = "Descargar PDF";
+            btnIconContainer.innerHTML = '<i data-lucide="file-down" class="w-5 h-5"></i>';
+            lucide.createIcons();
+          }
+        }, 850);
+      }
+
+      btnConvert.addEventListener('click', generatePDF);
+      btnDownloadAgain.addEventListener('click', generatePDF);
+    });
+  </script>
+</body>
 </html>
