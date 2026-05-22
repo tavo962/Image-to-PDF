@@ -111,18 +111,18 @@
 
   <!-- Header -->
   <header class="border-b border-slate-900 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-brand-500/20">
-          <i data-lucide="file-image" class="w-6 h-6 text-white"></i>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-brand-500/20">
+          <i data-lucide="file-image" class="w-4 h-4 text-white"></i>
         </div>
         <div>
-          <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-slate-50 via-purple-100 to-brand-300 bg-clip-text text-transparent">Imagen a PDF</h1>
-          <p class="text-[10px] text-purple-400 font-medium tracking-widest uppercase">Formato Carta</p>
+          <h1 class="text-base font-bold tracking-tight bg-gradient-to-r from-slate-50 via-purple-100 to-brand-300 bg-clip-text text-transparent">Imagen a PDF</h1>
+          <p class="text-[9px] text-purple-400 font-medium tracking-widest uppercase">Formato Carta</p>
         </div>
       </div>
-      
-      <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs text-slate-300 shadow-sm">
+
+      <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-xs text-slate-300 shadow-sm">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
         <span class="font-medium">100% Local & Seguro</span>
       </div>
@@ -130,43 +130,43 @@
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-grow flex flex-col justify-center">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-3 flex-grow flex flex-col justify-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
       <!-- Left Column: Controls & Upload -->
-      <section class="lg:col-span-5 flex flex-col gap-6 w-full">
+      <section class="lg:col-span-5 flex flex-col gap-2.5 w-full">
         
         <!-- Welcome Card & Subtitle -->
         <div class="text-left">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-brand-950/50 border border-brand-900/50 text-xs font-semibold text-brand-300 mb-3">
-            <i data-lucide="zap" class="w-3.5 h-3.5 text-brand-400"></i> Al vuelo • Sin servidores
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-950/50 border border-brand-900/50 text-xs font-semibold text-brand-300 mb-1.5">
+            <i data-lucide="zap" class="w-3 h-3 text-brand-400"></i> Al vuelo • Sin servidores
           </span>
-          <h2 class="text-3xl font-extrabold text-slate-100 sm:text-4xl tracking-tight leading-tight">
+          <h2 class="text-2xl font-extrabold text-slate-100 sm:text-3xl tracking-tight leading-tight">
             Convierte fotos a <span class="bg-gradient-to-r from-brand-400 to-fuchsia-400 bg-clip-text text-transparent">PDF de alta calidad</span>
           </h2>
-          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">
             Arrastra tu imagen, personaliza la orientación y los márgenes, y descárgala en formato carta en un segundo.
           </p>
         </div>
 
         <!-- Card 1: Upload Area -->
-        <div class="bg-slate-900/40 border border-slate-800/80 backdrop-blur-xl rounded-2xl p-6 shadow-xl relative group">
-          <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-2">
+        <div class="bg-slate-900/40 border border-slate-800/80 backdrop-blur-xl rounded-2xl p-4 shadow-xl relative group">
+          <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-2">
             <span class="w-1.5 h-4 bg-brand-500 rounded-sm"></span> 1. Carga tu imagen
           </h3>
 
           <!-- Drag and Drop Zone -->
-          <div id="dropZone" class="border-2 border-dashed border-slate-800 hover:border-brand-500/80 rounded-xl p-8 flex flex-col items-center justify-center gap-4 cursor-pointer transition-all duration-300 bg-slate-950/30 relative overflow-hidden group/zone">
+          <div id="dropZone" class="border-2 border-dashed border-slate-800 hover:border-brand-500/80 rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer transition-all duration-300 bg-slate-950/30 relative overflow-hidden group/zone">
             <input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg, image/webp, image/bmp" class="absolute inset-0 opacity-0 cursor-pointer z-10">
-            
+
             <!-- Default Empty State inside Drag Drop -->
             <div id="uploadPlaceholder" class="flex flex-col items-center text-center transition-all duration-300">
-              <div class="w-16 h-16 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center mb-4 group-hover/zone:border-brand-500/30 group-hover/zone:bg-brand-950/20 transition-all duration-300 shadow-inner">
-                <i data-lucide="upload-cloud" class="w-8 h-8 text-slate-400 group-hover/zone:text-brand-400 transition-all duration-300"></i>
+              <div class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center mb-2 group-hover/zone:border-brand-500/30 group-hover/zone:bg-brand-950/20 transition-all duration-300 shadow-inner">
+                <i data-lucide="upload-cloud" class="w-5 h-5 text-slate-400 group-hover/zone:text-brand-400 transition-all duration-300"></i>
               </div>
               <span class="text-sm font-semibold text-slate-200">Arrastra tu imagen aquí</span>
-              <span class="text-xs text-slate-400 mt-1">o haz clic para explorar en tu equipo</span>
-              <div class="mt-4 flex gap-2 flex-wrap justify-center">
+              <span class="text-xs text-slate-400 mt-0.5">o haz clic para explorar en tu equipo</span>
+              <div class="mt-2 flex gap-2 flex-wrap justify-center">
                 <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400 uppercase">PNG</span>
                 <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400 uppercase">JPG</span>
                 <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400 uppercase">JPEG</span>
@@ -194,27 +194,27 @@
         </div>
 
         <!-- Card 2: Settings Controls -->
-        <div class="bg-slate-900/40 border border-slate-800/80 backdrop-blur-xl rounded-2xl p-6 shadow-xl flex flex-col gap-6">
+        <div class="bg-slate-900/40 border border-slate-800/80 backdrop-blur-xl rounded-2xl p-4 shadow-xl flex flex-col gap-3">
           <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
             <span class="w-1.5 h-4 bg-brand-500 rounded-sm"></span> 2. Ajustes del PDF
           </h3>
 
           <!-- Option 1: Orientation -->
-          <div class="flex flex-col gap-2.5">
+          <div class="flex flex-col gap-1.5">
             <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center justify-between">
               Orientación de página
               <span id="orientationBadge" class="text-[10px] text-brand-400 font-bold bg-brand-950/60 border border-brand-900 px-1.5 py-0.5 rounded uppercase">Auto</span>
             </label>
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-setting="orientation" data-value="auto" class="active-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+              <button type="button" data-setting="orientation" data-value="auto" class="active-setting-btn flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all duration-200">
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
                 <span>Automática</span>
               </button>
-              <button type="button" data-setting="orientation" data-value="portrait" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+              <button type="button" data-setting="orientation" data-value="portrait" class="inactive-setting-btn flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all duration-200">
                 <i data-lucide="smartphone" class="w-4 h-4"></i>
                 <span>Vertical</span>
               </button>
-              <button type="button" data-setting="orientation" data-value="landscape" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+              <button type="button" data-setting="orientation" data-value="landscape" class="inactive-setting-btn flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all duration-200">
                 <i data-lucide="tablet-landscape" class="w-4 h-4"></i>
                 <span>Horizontal</span>
               </button>
@@ -222,18 +222,18 @@
           </div>
 
           <!-- Option 2: Margins -->
-          <div class="flex flex-col gap-2.5">
+          <div class="flex flex-col gap-1.5">
             <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Márgenes del documento</label>
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-setting="margin" data-value="none" class="active-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+              <button type="button" data-setting="margin" data-value="none" class="active-setting-btn flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all duration-200">
                 <i data-lucide="maximize-2" class="w-4 h-4"></i>
                 <span>Ninguno (0")</span>
               </button>
-              <button type="button" data-setting="margin" data-value="small" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+              <button type="button" data-setting="margin" data-value="small" class="inactive-setting-btn flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all duration-200">
                 <i data-lucide="shrink" class="w-4 h-4"></i>
                 <span>Chico (0.5")</span>
               </button>
-              <button type="button" data-setting="margin" data-value="large" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+              <button type="button" data-setting="margin" data-value="large" class="inactive-setting-btn flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all duration-200">
                 <i data-lucide="minimize-2" class="w-4 h-4"></i>
                 <span>Grande (1.0")</span>
               </button>
@@ -241,18 +241,18 @@
           </div>
 
           <!-- Option 3: Fit -->
-          <div class="flex flex-col gap-2.5">
+          <div class="flex flex-col gap-1.5">
             <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Ajuste de Imagen</label>
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-setting="fit" data-value="contain" class="active-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+              <button type="button" data-setting="fit" data-value="contain" class="active-setting-btn flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all duration-200">
                 <i data-lucide="box" class="w-4 h-4"></i>
                 <span>Ajustar (Proporción)</span>
               </button>
-              <button type="button" data-setting="fit" data-value="stretch" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+              <button type="button" data-setting="fit" data-value="stretch" class="inactive-setting-btn flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all duration-200">
                 <i data-lucide="move" class="w-4 h-4"></i>
                 <span>Estirar / Rellenar</span>
               </button>
-              <button type="button" data-setting="fit" data-value="original" class="inactive-setting-btn flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200">
+              <button type="button" data-setting="fit" data-value="original" class="inactive-setting-btn flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all duration-200">
                 <i data-lucide="expand" class="w-4 h-4"></i>
                 <span>Original (Límite)</span>
               </button>
@@ -261,12 +261,12 @@
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex flex-col sm:flex-row gap-3">
-          <button type="button" id="btnClear" class="sm:w-1/3 flex items-center justify-center gap-2 px-5 py-4 rounded-xl border border-slate-800 bg-slate-900/30 hover:bg-slate-900 hover:text-rose-400 transition-all duration-200 text-sm font-semibold text-slate-400 cursor-pointer">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="button" id="btnClear" class="sm:w-1/3 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900/30 hover:bg-slate-900 hover:text-rose-400 transition-all duration-200 text-sm font-semibold text-slate-400 cursor-pointer">
             <i data-lucide="trash-2" class="w-4 h-4"></i> Limpiar
           </button>
-          
-          <button type="button" id="btnConvert" disabled class="sm:w-2/3 flex items-center justify-center gap-2 px-5 py-4 rounded-xl text-sm font-bold text-slate-400 bg-slate-900 border border-slate-800 cursor-not-allowed transition-all duration-300 relative overflow-hidden group">
+
+          <button type="button" id="btnConvert" disabled class="sm:w-2/3 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-400 bg-slate-900 border border-slate-800 cursor-not-allowed transition-all duration-300 relative overflow-hidden group">
             <span id="btnIconContainer" class="flex items-center justify-center">
               <i data-lucide="file-down" class="w-5 h-5"></i>
             </span>
@@ -276,7 +276,7 @@
       </section>
 
       <!-- Right Column: Live Mockup / Visualizer -->
-      <section class="lg:col-span-7 flex flex-col gap-4 w-full h-full">
+      <section class="lg:col-span-7 flex flex-col gap-2 w-full h-full">
         <div class="flex items-center justify-between px-2">
           <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
             <span class="w-1.5 h-4 bg-brand-500 rounded-sm"></span> Simulador de Impresión
@@ -287,7 +287,7 @@
         </div>
 
         <!-- Sheet Workspace Grid -->
-        <div class="flex-grow flex items-center justify-center bg-slate-950/40 border border-slate-900 rounded-3xl p-6 sm:p-12 min-h-[460px] md:min-h-[580px] shadow-inner relative overflow-hidden">
+        <div class="flex-grow flex items-center justify-center bg-slate-950/40 border border-slate-900 rounded-3xl p-4 sm:p-6 min-h-0 shadow-inner relative overflow-hidden">
           
           <!-- Subtle layout guidelines decoration -->
           <div class="absolute inset-0 opacity-15 pointer-events-none select-none flex flex-col justify-between p-4 border border-slate-900 rounded-3xl">
@@ -378,7 +378,7 @@
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-900 bg-slate-950 py-6 mt-12">
+  <footer class="border-t border-slate-900 bg-slate-950 py-3 mt-2">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
       <p>&copy; 2026 Imagen a PDF. Todos los derechos reservados. Sin cookies ni rastreo comercial.</p>
       <div class="flex items-center gap-4">
@@ -439,10 +439,10 @@
           
           if (activeSettings[setting] === val) {
             // Apply Active styles
-            btn.className = "flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-semibold transition-all duration-200 bg-brand-950/40 border-brand-500/80 text-brand-300 shadow-[0_0_15px_rgba(168,85,247,0.15)] ring-1 ring-brand-500/30";
+            btn.className = "flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-semibold transition-all duration-200 bg-brand-950/40 border-brand-500/80 text-brand-300 shadow-[0_0_15px_rgba(168,85,247,0.15)] ring-1 ring-brand-500/30";
           } else {
             // Apply Inactive styles
-            btn.className = "flex flex-col items-center gap-1.5 p-3 rounded-xl border text-xs font-medium transition-all duration-200 border-slate-800 bg-slate-950/20 text-slate-400 hover:text-slate-200 hover:border-slate-700/80";
+            btn.className = "flex flex-row items-center justify-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all duration-200 border-slate-800 bg-slate-950/20 text-slate-400 hover:text-slate-200 hover:border-slate-700/80";
           }
         });
 
@@ -529,7 +529,7 @@
             
             // Enable Actions
             btnConvert.disabled = false;
-            btnConvert.className = "sm:w-2/3 flex items-center justify-center gap-2 px-5 py-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-fuchsia-600 hover:from-brand-500 hover:to-fuchsia-500 shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 neon-glow-btn cursor-pointer";
+            btnConvert.className = "sm:w-2/3 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-fuchsia-600 hover:from-brand-500 hover:to-fuchsia-500 shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 neon-glow-btn cursor-pointer";
             
             // Refresh simulated sheet
             refreshPaperSimulation();
@@ -592,7 +592,7 @@
         
         // Disable convert action button
         btnConvert.disabled = true;
-        btnConvert.className = "sm:w-2/3 flex items-center justify-center gap-2 px-5 py-4 rounded-xl text-sm font-bold text-slate-400 bg-slate-900 border border-slate-800 cursor-not-allowed transition-all duration-300 relative overflow-hidden group";
+        btnConvert.className = "sm:w-2/3 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-400 bg-slate-900 border border-slate-800 cursor-not-allowed transition-all duration-300 relative overflow-hidden group";
         
         // Hide success overlay screen
         successOverlay.classList.remove('opacity-100');
