@@ -4,7 +4,7 @@ import { ActionBar, GhostButton, PrimaryButton } from '../../components/ActionBa
 import { DropZone } from '../../components/DropZone';
 import { useToast } from '../../components/Toast';
 import { ToolHeader } from '../../components/ToolHeader';
-import { MAX_FILE_SIZE } from '../../config';
+import { LARGE_FILE_SIZE, MAX_FILE_SIZE } from '../../config';
 import { compressPdf, EncryptedPdfError, type CompressionLevel } from '../../lib/compress';
 import type { CompressResult } from '../../lib/compress';
 import { downloadOutputs } from '../../lib/download';
@@ -49,6 +49,9 @@ export function CompressPdf({ onBack }: { onBack: () => void }) {
       if (file.size > MAX_FILE_SIZE) {
         toast(`"${file.name}" supera ${formatBytes(MAX_FILE_SIZE)}.`, 'error');
         continue;
+      }
+      if (file.size > LARGE_FILE_SIZE) {
+        toast(`"${file.name}" es grande (${formatBytes(file.size)}): la compresión puede tardar.`, 'info');
       }
       try {
         const bytes = await file.arrayBuffer();

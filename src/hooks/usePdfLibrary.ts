@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useToast } from '../components/Toast';
-import { MAX_FILE_SIZE } from '../config';
+import { LARGE_FILE_SIZE, MAX_FILE_SIZE } from '../config';
 import { formatBytes, isPdf, uid } from '../lib/files';
 import { openPdf, renderThumbnail } from '../lib/pdfRender';
 
@@ -52,6 +52,12 @@ export function usePdfLibrary() {
         toast(`"${f.name}" supera el límite de ${formatBytes(MAX_FILE_SIZE)}.`, 'error');
         return false;
       });
+
+      for (const f of accepted) {
+        if (f.size > LARGE_FILE_SIZE) {
+          toast(`"${f.name}" es grande (${formatBytes(f.size)}): puede tardar en abrirse y procesarse.`, 'info');
+        }
+      }
 
       setLoading((n) => n + accepted.length);
       for (const file of accepted) {
