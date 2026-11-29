@@ -28,7 +28,7 @@ import { useToast } from '../../components/Toast';
 import { ToolHeader } from '../../components/ToolHeader';
 import { MAX_FILE_SIZE } from '../../config';
 import { downloadBlob, pdfBlob } from '../../lib/download';
-import { baseName, formatBytes, isImage, plural, uid } from '../../lib/files';
+import { baseName, fileTooLargeMessage, isImage, plural, uid } from '../../lib/files';
 import { computeLayout, DEFAULT_IMAGE_SETTINGS, type Fit, type ImageSettings, type Layout, type Margin, type Orientation, type Quality } from '../../lib/imageLayout';
 import { imagesToPdf } from '../../lib/imagesToPdf';
 import { TOOLS } from '../home/tools';
@@ -101,7 +101,7 @@ export function ImagesToPdf({ onBack }: { onBack: () => void }) {
   const addFiles = async (files: File[]) => {
     let candidates = files.filter((f) => {
       if (!isImage(f)) return toast(`"${f.name}" no es una imagen compatible.`, 'error'), false;
-      if (f.size > MAX_FILE_SIZE) return toast(`"${f.name}" supera ${formatBytes(MAX_FILE_SIZE)}.`, 'error'), false;
+      if (f.size > MAX_FILE_SIZE) return toast(fileTooLargeMessage(f.name, f.size), 'error'), false;
       return true;
     });
     const room = MAX_IMAGES - items.length;

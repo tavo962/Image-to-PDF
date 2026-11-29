@@ -1,3 +1,5 @@
+import { MAX_FILE_SIZE } from '../config';
+
 export const uid = (): string =>
   typeof crypto !== 'undefined' && 'randomUUID' in crypto
     ? crypto.randomUUID()
@@ -22,3 +24,7 @@ export function formatBytes(bytes: number): string {
 
 export const plural = (n: number, singular: string, pluralForm = `${singular}s`): string =>
   `${n} ${n === 1 ? singular : pluralForm}`;
+
+/** Error shown when a file is rejected for exceeding MAX_FILE_SIZE. */
+export const fileTooLargeMessage = (name: string, size: number): string =>
+  `"${name}" no se pudo subir: no se permiten archivos de más de ${formatBytes(MAX_FILE_SIZE)} y tu archivo pesa ${formatBytes(size)}.`;

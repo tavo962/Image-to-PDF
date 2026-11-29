@@ -8,7 +8,7 @@ import { LARGE_FILE_SIZE, MAX_FILE_SIZE } from '../../config';
 import { compressPdf, EncryptedPdfError, type CompressionLevel } from '../../lib/compress';
 import type { CompressResult } from '../../lib/compress';
 import { downloadOutputs } from '../../lib/download';
-import { baseName, formatBytes, isPdf, plural, uid } from '../../lib/files';
+import { baseName, fileTooLargeMessage, formatBytes, isPdf, plural, uid } from '../../lib/files';
 import { openPdf, renderThumbnail } from '../../lib/pdfRender';
 import { TOOLS } from '../home/tools';
 import { LEVELS } from './levels';
@@ -47,7 +47,7 @@ export function CompressPdf({ onBack }: { onBack: () => void }) {
         continue;
       }
       if (file.size > MAX_FILE_SIZE) {
-        toast(`"${file.name}" supera ${formatBytes(MAX_FILE_SIZE)}.`, 'error');
+        toast(fileTooLargeMessage(file.name, file.size), 'error');
         continue;
       }
       if (file.size > LARGE_FILE_SIZE) {
