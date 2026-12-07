@@ -4,7 +4,8 @@
  */
 export function parseRanges(text: string, pageCount: number): Set<number> | null {
   const result = new Set<number>();
-  const parts = text.split(/[,;\s]+/).filter(Boolean);
+  // Join "1 - 3" into "1-3" first, so the spaces around the dash aren't taken as separators.
+  const parts = text.replace(/\s*-\s*/g, '-').split(/[,;\s]+/).filter(Boolean);
   if (parts.length === 0) return null;
 
   for (const part of parts) {
